@@ -1,0 +1,89 @@
+﻿@model IEnumerable<proekt_it.Models.Assignment>
+
+@{
+    ViewBag.Title = "Assignments";
+}
+
+<h2>Assignments</h2>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+{
+    <p>
+        @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary mb-3" })
+    </p>
+}
+
+@Html.AntiForgeryToken()
+
+<table class="table" id="assignmentsTable">
+    <thead>
+        <tr>
+            <th>
+                Course Section
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DueDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PossiblePoints)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Section.Course.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DueDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PossiblePoints)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.AssignmentId }, new { @class = "btn btn-info btn-sm" })
+                    @if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+                    {
+                        @Html.ActionLink("Edit", "Edit", new { id = item.AssignmentId }, new { @class = "btn btn-secondary btn-sm" })
+                        <button data-assignment-id="@item.AssignmentId" class="btn btn-danger btn-sm js-delete">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            var table = $('#assignmentsTable').DataTable();
+
+            $('#assignmentsTable').on('click', '.js-delete', function () {
+                var button = $(this);
+                var assignmentId = button.attr("data-assignment-id");
+
+                bootbox.confirm("Are you sure you want to delete this assignment?", function (result) {
+                    if (result) {
+                        $.ajax({
+                            url: '/Assignments/Delete/' + assignmentId,
+                            type: 'POST',
+                            success: function (data) {
+                                table.row(button.parents('tr')).remove().draw();
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

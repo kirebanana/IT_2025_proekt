@@ -1,0 +1,50 @@
+﻿@model proekt_it.Models.Section
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Section Details</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Course
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Course.Title)
+        </dd>
+        <dt>
+            Instructor
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Instructor.FullName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Semester)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Semester)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomNumber)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.RoomNumber)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ScheduleTime)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ScheduleTime)
+        </dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        @Html.ActionLink("Edit", "Edit", new { id = Model.SectionId }, new { @class = "btn btn-secondary" })
+    }
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-light" })
+</p>

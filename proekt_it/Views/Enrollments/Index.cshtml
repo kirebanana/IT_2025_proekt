@@ -1,0 +1,83 @@
+﻿@model IEnumerable<proekt_it.Models.Enrollment>
+
+@{
+    ViewBag.Title = "Enrollments";
+}
+
+<h2>Enrollments</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary mb-3" })
+    </p>
+}
+
+@Html.AntiForgeryToken()
+
+<table class="table" id="enrollmentsTable">
+    <thead>
+        <tr>
+            <th>
+                Course
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Student)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Grade)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Section.Course.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Student.FullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Grade)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.EnrollmentID }, new { @class = "btn btn-info btn-sm" })
+                    @if (User.IsInRole("Admin"))
+                    {
+                        @Html.ActionLink("Edit", "Edit", new { id = item.EnrollmentID }, new { @class = "btn btn-secondary btn-sm" })
+                        <button data-enrollment-id="@item.EnrollmentID" class="btn btn-danger btn-sm js-delete">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            var table = $('#enrollmentsTable').DataTable();
+
+            $('#enrollmentsTable').on('click', '.js-delete', function () {
+                var button = $(this);
+                var enrollmentId = button.attr("data-enrollment-id");
+
+                bootbox.confirm("Are you sure you want to delete this enrollment record?", function (result) {
+                    if (result) {
+                        $.ajax({
+                            url: '/Enrollments/Delete/' + enrollmentId,
+                            type: 'POST',
+                            success: function (data) {
+                                table.row(button.parents('tr')).remove().draw();
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,44 @@
+﻿@model proekt_it.ViewModels.StudentDashboardViewModel
+
+@{
+    ViewBag.Title = "My Enrollments";
+}
+
+<h2>My Enrollments</h2>
+
+@*Deadline delot e od Gemini, so moja logika*@
+@if (Model.UpcomingAssignments.Any())
+{
+    <div class="alert alert-warning">
+        <h4>Upcoming Deadlines!</h4>
+        <p>You have the following assignments due in the next 7 days:</p>
+        <hr>
+        <ul>
+            @foreach (var assignment in Model.UpcomingAssignments)
+            {
+                <li>
+                    <b>@assignment.Section.Course.Title:</b> @assignment.Title is due on @assignment.DueDate.ToShortDateString()
+                </li>
+            }
+        </ul>
+    </div>
+}
+<p>A list of courses you are currently enrolled in.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Course Title</th>
+            <th>Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Enrollments)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Section.Course.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.Grade)</td>
+            </tr>
+        }
+    </tbody>
+</table>

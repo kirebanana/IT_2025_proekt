@@ -1,0 +1,95 @@
+﻿@model IEnumerable<proekt_it.Models.Section>
+
+@{
+    ViewBag.Title = "Sections";
+}
+
+<h2>Sections</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary mb-3" })
+    </p>
+}
+
+@Html.AntiForgeryToken()
+
+<table class="table" id="sectionsTable">
+    <thead>
+        <tr>
+            <th>
+                Course
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Semester)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Instructor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ScheduleTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RoomNumber)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Course.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Semester)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Instructor.FullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ScheduleTime)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RoomNumber)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.SectionId }, new { @class = "btn btn-info btn-sm" })
+                    @if (User.IsInRole("Admin"))
+                    {
+                        @Html.ActionLink("Edit", "Edit", new { id = item.SectionId }, new { @class = "btn btn-secondary btn-sm" })
+                        <button data-section-id="@item.SectionId" class="btn btn-danger btn-sm js-delete">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            var table = $('#sectionsTable').DataTable();
+
+            $('#sectionsTable').on('click', '.js-delete', function () {
+                var button = $(this);
+                var sectionId = button.attr("data-section-id");
+
+                bootbox.confirm("Are you sure you want to delete this section?", function (result) {
+                    if (result) {
+                        $.ajax({
+                            url: '/Sections/Delete/' + sectionId,
+                            type: 'POST',
+                            success: function (data) {
+                                table.row(button.parents('tr')).remove().draw();
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,76 @@
+﻿@model proekt_it.ViewModels.ManageUserRolesViewModel
+
+@{
+    ViewBag.Title = "Manage Roles";
+}
+
+<h2>Manage Roles for @Model.UserName</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.UserId)
+
+            <div class="form-group">
+                <h4>Roles</h4>
+                @for (int i = 0; i < Model.Roles.Count; i++)
+                {
+                    <div class="form-check">
+                        @Html.HiddenFor(model => model.Roles[i].RoleName)
+                        @Html.CheckBoxFor(model => model.Roles[i].IsSelected, new { @class = "form-check-input", id = Model.Roles[i].RoleName })
+                        @Html.LabelFor(model => model.Roles[i].IsSelected, Model.Roles[i].RoleName, new { @class = "form-check-label" })
+                    </div>
+                }
+            </div>
+
+            <div class="form-group mt-3" id="student-dropdown" style="display:none;">
+                @Html.LabelFor(model => model.StudentId, "Link to Student Record", new { @class = "control-label" })
+                @Html.DropDownListFor(model => model.StudentId, Model.StudentList, "-- Unassigned --", new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mt-3" id="instructor-dropdown" style="display:none;">
+                @Html.LabelFor(model => model.InstructorId, "Link to Instructor Record", new { @class = "control-label" })
+                @Html.DropDownListFor(model => model.InstructorId, Model.InstructorList, "-- Unassigned --", new { @class = "form-control" })
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Save Changes" class="btn btn-primary" />
+                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+</div>
+
+@*Od Gemini AI*@
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var studentRoleCheckbox = $('#Student');
+            var instructorRoleCheckbox = $('#Instructor');
+
+            function toggleDropdowns() {
+                if (studentRoleCheckbox.is(":checked")) {
+                    $('#student-dropdown').slideDown();
+                } else {
+                    $('#student-dropdown').slideUp();
+                }
+
+                if (instructorRoleCheckbox.is(":checked")) {
+                    $('#instructor-dropdown').slideDown();
+                } else {
+                    $('#instructor-dropdown').slideUp();
+                }
+            }
+
+            toggleDropdowns();
+
+            studentRoleCheckbox.on('change', toggleDropdowns);
+            instructorRoleCheckbox.on('change', toggleDropdowns);
+        });
+    </script>
+}

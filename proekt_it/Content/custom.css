@@ -1,0 +1,12 @@
+﻿body {
+    background-color: #f8f9fa;
+    font-size: 1.1rem;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}

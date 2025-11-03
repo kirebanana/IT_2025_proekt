@@ -1,0 +1,58 @@
+﻿@model proekt_it.Models.Assignment
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Assignment Details</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Course Section
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Section.Course.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DueDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DueDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PossiblePoints)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PossiblePoints)
+        </dd>
+    </dl>
+</div>
+<p>
+    @if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+    {
+        @Html.ActionLink("Edit", "Edit", new { id = Model.AssignmentId }, new { @class = "btn btn-secondary" })
+    }
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-light" })
+</p>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<proekt_it.ViewModels.UserWithRolesViewModel>
+
+@{
+    ViewBag.Title = "Admin Panel";
+}
+
+<h2>Admin Panel</h2>
+
+@*Od Gemini*@
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalStudents</h5>
+                <p class="card-text">Total Students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalInstructors</h5>
+                <p class="card-text">Total Instructors</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalCourses</h5>
+                <p class="card-text">Total Courses</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">@ViewBag.TotalEnrollments</h5>
+                <p class="card-text">Total Enrollments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+<h3>User Management</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Username (Email)
+            </th>
+            <th>
+                Roles
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>
+                    @user.UserName
+                </td>
+                <td>
+                    @user.Roles
+                </td>
+                <td>
+                    @Html.ActionLink("Manage Roles", "ManageRoles", new { userId = user.UserId }, new { @class = "btn btn-primary" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
